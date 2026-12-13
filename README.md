@@ -6,6 +6,8 @@ Projet dbt de bout en bout sur un portefeuille de **crédits à la consommation 
 
 **Stack** : dbt Core · DuckDB · SQL · Python · GitHub Actions · Power BI (couche de restitution)
 
+[![dbt build](https://github.com/meryem21-sys/dbt-credit-conso/actions/workflows/dbt_ci.yml/badge.svg)](https://github.com/meryem21-sys/dbt-credit-conso/actions/workflows/dbt_ci.yml)
+
 ![Encours et taux de défaut](docs/img/encours_defaut.png)
 
 ## Ce que fait le projet
@@ -85,7 +87,9 @@ python scripts/exporter_pour_powerbi.py   # exporte les tables finales en CSV
 
 Le guide [`docs/powerbi.md`](docs/powerbi.md) décrit le modèle en étoile, les relations et les mesures DAX (encours en fin de période, taux de défaut, taux moyen pondéré).
 
-![Production par produit](docs/img/production_produit.png)
+![Rapport Power BI construit sur les tables du projet](docs/img/rapport_powerbi.png)
+
+*Rapport Power BI Desktop construit sur les tables finales du projet : modèle en étoile (2 tables de faits, 4 dimensions), mesures DAX, données fictives.*
 
 ## Choix de modélisation
 
