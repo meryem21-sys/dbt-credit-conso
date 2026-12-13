@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_clients
+    description: Dimension client, avec tranches d'âge et de revenu prêtes pour l'analyse.
+    columns:
+      - name: id_client
+        data_tests: [unique, not_null]
+      - name: tranche_revenu
+        description: Tranche de revenu mensuel net ; « Non renseigné » si le revenu est absent.
+
+  - name: dim_produits
+    description: Dimension produit (prêt personnel, crédit auto, prêt travaux, LOA, renouvelable).
+    columns:
+      - name: code_produit
+        data_tests: [unique, not_null]
+
+  - name: dim_agences
+    description: Dimension agence.
+    columns:
+      - name: code_agence
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: Calendrier quotidien pour les analyses temporelles (Power BI).
+    columns:
+      - name: date_jour
+        data_tests: [unique, not_null]
+
+  - name: fct_contrats
+    description: >
+      Table de faits de la production. Un contrat signé par ligne, avec la mensualité
+      et le taux d'effort (mensualité / revenu mensuel net).
+    columns:
+      - name: id_contrat
+        data_tests: [unique, not_null]
+      - name: mensualite
+        data_tests: [not_null, valeur_positive]
+      - name: taux_effort
+        description: Part du revenu consacrée au crédit. NULL si le revenu n'est pas renseigné.
+
+  - name: fct_encours_mensuel
+    description: >
+      Table de faits de l'encours. Grain : un contrat actif à une fin de mois.
+      Sert au suivi du risque (retards, défaut à plus de 90 jours).
+    columns:
+      - name: id_encours
+        data_tests: [unique, not_null]
+      - name: id_contrat
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_contrats')
+                field: id_contrat
+      - name: encours
+        description: Capital restant dû à la fin du mois, en euros.
+        data_tests: [not_null, valeur_positive]
+      - name: tranche_retard
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['0 - À jour', '1 - 1 à 30 j', '2 - 31 à 90 j', '3 - Plus de 90 j (défaut)']
+
+  - name: mart_kpi_risque_mensuel
+    description: Indicateurs de risque mensuels par produit (encours, taux de retard à 30 jours, taux de défaut).
+    data_tests:
+      - dbt_utils_like_unique_combination:
+          arguments:
+            columns: [fin_mois, code_produit]
+    columns:
+      - name: taux_defaut
+        description: Encours en défaut (> 90 jours de retard) / encours total.
