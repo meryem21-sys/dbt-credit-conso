@@ -91,6 +91,8 @@ Le guide [`docs/powerbi.md`](docs/powerbi.md) décrit le modèle en étoile, les
 
 *Rapport Power BI Desktop construit sur les tables finales du projet : modèle en étoile (2 tables de faits, 4 dimensions), mesures DAX, données fictives.*
 
+Le fichier du rapport est disponible dans [`powerbi/Credit_conso_dbt.pbix`](powerbi/Credit_conso_dbt.pbix) (Power BI Desktop). Pour l'ouvrir sur un autre poste, mettre à jour le chemin du dossier CSV dans *Transformer les données → Paramètres de la source de données*.
+
 ## Choix de modélisation
 
 - **L'encours est un stock, pas un flux** : il ne s'additionne pas dans le temps. La table `fct_encours_mensuel` est au grain contrat × fin de mois, et la mesure DAX prend la dernière fin de mois de la période.
