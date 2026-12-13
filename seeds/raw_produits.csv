@@ -1,0 +1,6 @@
+code_produit,libelle_produit,famille_produit
+PP,Prêt personnel,Amortissable
+AUTO,Crédit auto,Amortissable
+TRAV,Prêt travaux,Amortissable
+LOA,Location avec option d'achat,Location
+REV,Crédit renouvelable,Renouvelable
