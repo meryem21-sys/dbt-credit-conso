@@ -1,0 +1,7 @@
+credit_conso:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: credit_conso.duckdb
+      threads: 4
