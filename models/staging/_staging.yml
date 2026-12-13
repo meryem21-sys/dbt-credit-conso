@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_clients
+    description: Un client par ligne, nettoyé (doublons supprimés, CSP normalisée, revenu manquant laissé à NULL).
+    columns:
+      - name: id_client
+        description: Identifiant unique du client.
+        data_tests: [unique, not_null]
+      - name: csp
+        description: Catégorie socio-professionnelle normalisée.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Cadre', 'Employé', 'Profession intermédiaire', 'Ouvrier', 'Indépendant', 'Retraité']
+      - name: revenu_mensuel_net
+        description: Revenu mensuel net déclaré, en euros. NULL si non renseigné.
+        data_tests: [valeur_positive]
+      - name: code_agence
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_agences')
+                field: code_agence
+
+  - name: stg_contrats
+    description: Un contrat de crédit par ligne.
+    columns:
+      - name: id_contrat
+        data_tests: [unique, not_null]
+      - name: id_client
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clients')
+                field: id_client
+      - name: code_produit
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_produits')
+                field: code_produit
+      - name: canal
+        description: Canal de vente du crédit.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['AGENCE', 'WEB', 'PARTENAIRE', 'TELEPHONE']
+      - name: montant_finance
+        description: Capital financé, en euros.
+        data_tests: [not_null, valeur_positive]
+
+  - name: stg_echeances
+    description: Une échéance de remboursement par ligne.
+    columns:
+      - name: id_echeance
+        description: Clé technique = contrat + numéro d'échéance.
+        data_tests: [unique, not_null]
+      - name: id_contrat
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_contrats')
+                field: id_contrat
+      - name: capital_restant_du
+        data_tests: [valeur_positive]
+
+  - name: stg_produits
+    columns:
+      - name: code_produit
+        data_tests: [unique, not_null]
+
+  - name: stg_agences
+    columns:
+      - name: code_agence
+        data_tests: [unique, not_null]

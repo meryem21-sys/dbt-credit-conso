@@ -1,0 +1,15 @@
+version: 2
+
+# Les données brutes sont chargées par `dbt seed` (fichiers CSV fictifs du dossier seeds/).
+# Dans un vrai SI, ce seraient les tables du système de gestion des crédits.
+seeds:
+  - name: raw_clients
+    description: Extraction brute des clients. Contient volontairement un doublon, un revenu manquant et une CSP mal saisie.
+  - name: raw_contrats
+    description: Extraction brute des contrats de crédit signés.
+  - name: raw_echeances
+    description: Échéancier de chaque contrat, avec la date de paiement réelle (vide si impayé).
+  - name: raw_produits
+    description: Référentiel des produits de crédit.
+  - name: raw_agences
+    description: Référentiel des agences.
