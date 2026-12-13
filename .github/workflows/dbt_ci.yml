@@ -1,0 +1,24 @@
+name: dbt build
+
+# Rejoue le projet complet (chargement, modèles, tests) à chaque modification
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer dbt
+        run: pip install -r requirements.txt
+      - name: Construire et tester
+        run: dbt build
+      - name: Générer la documentation
+        run: dbt docs generate
