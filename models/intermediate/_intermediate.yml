@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_echeances_retard
+    description: Échéances enrichies du nombre de jours de retard à la date d'arrêté.
+    columns:
+      - name: id_echeance
+        data_tests: [unique, not_null]
+      - name: jours_retard
+        data_tests: [not_null, valeur_positive]
+
+  - name: int_situation_contrat_mensuelle
+    description: >
+      Situation de chaque contrat actif à chaque fin de mois : capital restant dû
+      et retard de la plus ancienne échéance non réglée. Grain : contrat x fin de mois.
+    data_tests:
+      - dbt_utils_like_unique_combination:
+          arguments:
+            columns: [id_contrat, fin_mois]
+    columns:
+      - name: capital_restant_du
+        data_tests: [not_null, valeur_positive]
+      - name: jours_retard
+        data_tests: [not_null, valeur_positive]
